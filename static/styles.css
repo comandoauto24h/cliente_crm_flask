@@ -1,0 +1,7 @@
+body { padding-top: 70px; }
+.navbar-brand { font-weight: 600; }
+.container-narrow { max-width: 980px; }
+.card { border-radius: 1rem; }
+.form-label.required:after { content: " *"; color: #dc3545; }
+.table thead th { white-space: nowrap; }
+.badge-status { text-transform: capitalize; }

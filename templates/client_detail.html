@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Cliente #{{ client.id }} - CRM{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{{ client.name }}</h1>
+  <div>
+    <a href="{{ url_for('client_edit', client_id=client.id) }}" class="btn btn-outline-primary btn-sm">Editar</a>
+    <a href="{{ url_for('clients_list') }}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6">Dados</h2>
+        <dl class="row mb-0">
+          <dt class="col-sm-4">E-mail</dt><dd class="col-sm-8">{{ client.email or '-' }}</dd>
+          <dt class="col-sm-4">Telefone</dt><dd class="col-sm-8">{{ client.phone or '-' }}</dd>
+          <dt class="col-sm-4">Endereço</dt><dd class="col-sm-8">{{ client.address or '-' }}</dd>
+          <dt class="col-sm-4">Observações</dt><dd class="col-sm-8">{{ client.notes or '-' }}</dd>
+          <dt class="col-sm-4">Contrato</dt>
+          <dd class="col-sm-8">
+            {% if client.contract_filename %}
+              <a href="{{ url_for('download_contract', client_id=client.id) }}" class="btn btn-sm btn-outline-secondary">Baixar</a>
+            {% else %}
+              <span class="text-muted">Não anexado</span>
+            {% endif %}
+          </dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2 class="h6 mb-0">Serviços</h2>
+          <a href="{{ url_for('service_new', client_id=client.id) }}" class="btn btn-sm btn-primary">Novo Serviço</a>
+        </div>
+        <div class="table-responsive mt-3">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>Data</th><th>Descrição</th><th>Valor</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for s in client.services|sort(attribute='date', reverse=True) %}
+                <tr>
+                  <td>{{ s.date.strftime('%d/%m/%Y') }}</td>
+                  <td>{{ s.description }}</td>
+                  <td>R$ {{ '%.2f'|format(s.value or 0) }}</td>
+                  <td><span class="badge bg-secondary badge-status">{{ s.status }}</span></td>
+                </tr>
+              {% else %}
+                <tr><td colspan="4" class="text-muted text-center">Nenhum serviço registrado.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
